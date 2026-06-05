@@ -1,0 +1,140 @@
+api:
+  debug: true
+  host: 0.0.0.0
+  port: 8000
+  reload: true
+dashboard:
+  max_recommendations: 20
+  port: 8501
+  theme: dark
+data:
+  interaction_types:
+  - view
+  - click
+  - like
+  - purchase
+  - rate
+  non_iid:
+    alpha: 0.5
+    strategy: dirichlet
+  num_interactions: 50000
+  num_items: 10000
+  num_users: 1000
+  preference_distribution:
+    balanced: 0.2
+    behavior_heavy: 0.2
+    image_heavy: 0.3
+    text_heavy: 0.3
+  train_ratio: 0.8
+  val_ratio: 0.2
+data_processing:
+  behavior:
+    features:
+    - click_count
+    - purchase_count
+    - view_duration
+    - rating
+    normalization: minmax
+  image:
+    batch_size: 32
+    image_size: 224
+    model_name: resnet50
+  text:
+    batch_size: 32
+    max_length: 128
+    model_name: sentence-transformers/all-MiniLM-L6-v2
+evaluation:
+  metrics:
+  - accuracy
+  - precision
+  - recall
+  - f1
+  - ndcg@10
+  - map@10
+  - hit_rate@10
+  top_k:
+  - 5
+  - 10
+  - 20
+experiment:
+  description: Federated learning with FedPer architecture
+  name: fedper_multimodal_v1
+  seed: 42
+federated:
+  aggregation_method: fedavg
+  fraction_evaluate: 0.25
+  fraction_fit: 0.1
+  min_available_clients: 40
+  min_evaluate_clients: 10
+  min_fit_clients: 4
+  mu: 0.01
+  num_clients: 40
+  num_rounds: 100
+  personal_layers: 2
+  shared_layers: 3
+milvus:
+  collection_name: item_embeddings
+  hnsw_ef: 128
+  hnsw_ef_construction: 256
+  hnsw_m: 16
+  host: localhost
+  index_type: HNSW
+  metric_type: L2
+  nlist: 128
+  nprobe: 16
+  port: '19530'
+model:
+  behavior_embedding_dim: 32
+  dropout: 0.2
+  fusion:
+    learn_weights: true
+    type: adaptive
+  hidden_dim: 256
+  image_embedding_dim: 2048
+  num_classes: 5
+  personal_hidden_dims:
+  - 64
+  - 32
+  shared_hidden_dims:
+  - 512
+  - 256
+  - 128
+  text_embedding_dim: 384
+paths:
+  data_dir: ./data
+  data_processed: ./data/amazon_2023_processed
+  data_raw: ./data/raw
+  experiments_dir: experiments
+  logs_dir: logs
+  models_dir: models
+privacy:
+  delta: 1e-5
+  differential_privacy: false
+  epsilon: 5.0
+  max_grad_norm: 1.0
+  noise_multiplier: 1.1
+training:
+  batch_size: 16
+  early_stopping:
+    min_delta: 0.001
+    patience: 10
+  gradient_clip: 1.0
+  learning_rate: 0.001
+  local_epochs: 5
+  lr_scheduler:
+    gamma: 0.5
+    step_size: 10
+    type: step
+  num_workers: 0
+  optimizer: adam
+  personalize_epochs_eval: 2
+  pin_memory: false
+  test_split: 0.2
+  weight_decay: 0.0001
+vector_db:
+  collection_name: item_embeddings
+  dimension: 384
+  host: localhost
+  index_type: IVF_FLAT
+  metric_type: COSINE
+  port: 19530

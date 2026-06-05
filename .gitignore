@@ -28,13 +28,7 @@ data/raw/
 data/simulated_clients/
 
 # Model checkpoints và pretrained models (quá nặng)
-models/pretrained/
-experiments/*/
-*.pt
-*.pth
-*.ckpt
-*.h5
-*.hdf5
+
 
 # Docker volumes (dữ liệu runtime)
 configs/volumes/
