@@ -1,14 +1,22 @@
-# Federated Multi-Modal Recommendation System
+# Federated Multimodal Recommender — Thesis
 
 Graduation research project on federated multi-modal product recommendation using Amazon Reviews 2023, with training, evaluation and demo components.
 
-Academic research implementation (graduation project). The related FederatedLearning repository has substantial overlap; confirm the canonical project before consolidation.
+**Repository:** `federated-multimodal-recommender-thesis`  
+**Technology:** Python, Amazon Reviews 2023, federated personalization, multimodal learning, experiments and demo  
+**Visibility:** Public  
+
+Academic research implementation (graduation project). The related federated-recommender-research repository has substantial overlap; confirm the canonical project before consolidation.
 
 ## Key features
 
 - FedPer-style personalized federated recommendation experiments.
 - Data preparation and multimodal model training/evaluation.
 - API, dashboard and demo workflow.
+
+## Project workflow
+
+Prepare dataset → partition clients → configure local training and aggregation → evaluate recommendation metrics → demo.
 
 ## Repository structure
 
@@ -23,6 +31,8 @@ Academic research implementation (graduation project). The related FederatedLear
 
 ## Getting started
 
+Use the GitHub **Code** menu to copy the current clone URL, clone the repository, and open its root folder. Follow the environment and project-specific instructions below.
+
 From the repository root, use an isolated development environment and the commands appropriate for your platform.
 
 ```bash
@@ -33,8 +43,14 @@ python run_pipeline.py --help
 python run_quick_test.py
 ```
 
-Prepare the dataset and follow PROJECT_GUIDE.md before training. Report only reproducible measured metrics; privacy/utility, data splits and generalization require validation. The prior README contained unresolved merge markers and stale links; the clean README replaces it while history remains available.
+Prepare the dataset and follow PROJECT_GUIDE.md before training. Report only reproducible measured metrics; privacy/utility, data splits and generalization require validation. The current project guide is the source for detailed commands and experiment configuration.
 
-## Validation and maintenance
+## Verification checklist
 
-The README describes the existing files and documentation. Runtime behavior, dependencies and deployment readiness need to be verified in the target environment before relying on this project.
+Begin with quick test and documented data preparation. Record dataset split, seed, client count and configuration; compare baselines under identical conditions. No new performance claim is made.
+
+These are recommended verification steps, not a claim that this README update executed builds, tests or device integration. Record the environment, inputs and observed results before relying on the project.
+
+## License and attribution
+
+No root-level license file was found during this review. Do not assume permission to redistribute; retain original credits and check licenses in nested projects, external libraries and assets.
