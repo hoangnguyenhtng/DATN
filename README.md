@@ -1,286 +1,40 @@
-﻿# Federated Multi-Modal Recommendation System
+# Federated Multi-Modal Recommendation System
 
-Hệ thống đề xuất đa phương thức sử dụng **Federated Learning (FedPer)** trên dữ liệu **Amazon Reviews 2023**. Dự án hướng tới đồ án tốt nghiệp hệ kỹ sư: có pipeline xử lý dữ liệu, training/evaluation, API và dashboard demo.
+Graduation research project on federated multi-modal product recommendation using Amazon Reviews 2023, with training, evaluation and demo components.
 
-## Đọc Gì?
+Academic research implementation (graduation project). The related FederatedLearning repository has substantial overlap; confirm the canonical project before consolidation.
 
-- Tài liệu chính: [`PROJECT_GUIDE.md`](PROJECT_GUIDE.md)
-- File này chỉ là tổng quan nhanh.
+## Key features
 
-<<<<<<< HEAD
-## 📚 Tài liệu trong repo
+- FedPer-style personalized federated recommendation experiments.
+- Data preparation and multimodal model training/evaluation.
+- API, dashboard and demo workflow.
 
-| Tài liệu | Mục đích |
-|----------|----------|
-| [PROJECT_GUIDE.md](PROJECT_GUIDE.md) | Luồng end-to-end, kiến trúc, xử lý lỗi |
-| [THESIS_GUIDE.md](THESIS_GUIDE.md) | Gợi ý cho đồ án / bảo vệ |
-| [HUONG_DAN_CHAY_VSCODE.md](HUONG_DAN_CHAY_VSCODE.md) | Chạy trong VS Code |
+## Repository structure
 
-Script gọn: [run_pipeline.py](run_pipeline.py).
+| Path | Purpose |
+| --- | --- |
+| [`PROJECT_GUIDE.md`](PROJECT_GUIDE.md) | Authoritative setup, training, evaluation and demo guide |
+| [`src/federated/`](src/federated/) | Federated learning implementation |
+| [`src/models/`](src/models/) | Model components |
+| [`src/data_generation/`](src/data_generation/) | Dataset construction |
+| [`configs/`](configs/) | Experiment configuration |
+| [`demo/`](demo/) | Presentation demo |
 
----
+## Getting started
 
-## ⚡ Quick Start (5 lệnh)
-=======
-## Tính Năng Chính
+From the repository root, use an isolated development environment and the commands appropriate for your platform.
 
-- **FedPer**: shared layers được aggregate qua server, personal head giữ tại client.
-- **Multi-modal input**: text embedding, image embedding, behavior features.
-- **Amazon Reviews 2023**: xử lý thành dữ liệu federated theo client.
-- **Evaluation**: xuất report theo client và summary cho luận văn.
-- **Demo**: FastAPI + Streamlit dashboard.
-
-## Chạy Nhanh
->>>>>>> 55a4f685829fdd1cecc7ea8c6bf31d3b5a8a92fd
-
-```powershell
-python -m venv fed_rec_env
-.\fed_rec_env\Scripts\Activate.ps1
-pip install -r requirements.txt
-
-PowerShell -ExecutionPolicy Bypass -File download_amazon_data.ps1
-python src\data_generation\process_amazon_data.py
-python src\training\federated_training_pipeline.py
-<<<<<<< HEAD
+```bash
+python -m venv .venv
+# Activate .venv (Windows: .\.venv\Scripts\Activate.ps1; macOS/Linux: source .venv/bin/activate)
+python -m pip install -r requirements.txt
+python run_pipeline.py --help
+python run_quick_test.py
 ```
 
-⏱️ **Tổng thời gian**: ~3 giờ
+Prepare the dataset and follow PROJECT_GUIDE.md before training. Report only reproducible measured metrics; privacy/utility, data splits and generalization require validation. The prior README contained unresolved merge markers and stale links; the clean README replaces it while history remains available.
 
----
+## Validation and maintenance
 
-## 🎯 Tính Năng Chính
-
-### ✨ Federated Learning
-- **Phân tán dữ liệu**: Mô phỏng nhiều clients (mặc định **10** trong `configs/config.yaml`, có thể tăng) với dữ liệu Non-IID
-- **Aggregation**: FedAvg, FedProx algorithms
-- **Privacy**: Differential Privacy support (Opacus)
-
-### 🎨 Multi-modal Learning
-- **Text**: Embeddings 384-dim (Sentence-Transformers / pipeline xử lý Amazon)
-- **Image**: ResNet-50 features (2048-dim) từ ảnh sản phẩm
-- **Behavioral**: Vector hành vi (32-dim)
-- **Fusion**: Adaptive fusion (trọng số text/image/behavior học được) trong `multimodal_encoder.py`
-
-### 📊 Real-world Dataset
-- **Amazon Reviews 2023**: 4 categories (Beauty, Fashion, Baby, Games)
-- **700K+ reviews** với text, images, ratings
-- **Preprocessing pipeline** tự động
-
-### 🔧 Advanced Features
-- **FedPer**: Personalized federated learning
-- **Fusion**: Adaptive weights trong `multimodal_encoder.py`
-- **Vector DB**: Milvus integration cho item retrieval (tùy chọn)
-- **Dashboard**: Streamlit UI for explainable AI
-
----
-
-## 📁 Cấu Trúc Dự Án
-
-```
-.
-├── configs/              # config.yaml, config_multi_category.yaml, docker-compose.yml
-├── demo/                 # Trang demo tĩnh + privacy dashboard
-├── src/
-│   ├── api/              # FastAPI (recommend + demo WS)
-│   ├── dashboard/        # Streamlit UI
-│   ├── data_generation/  # Amazon pipeline, dataloaders
-│   ├── federated/        # Client, server, aggregator, privacy
-│   ├── models/           # Encoder + FedPer recommender
-│   └── training/         # Pipeline, evaluate, utils
-├── data/                 # Dữ liệu sau xử lý (không commit)
-└── experiments/          # Checkpoint / báo cáo eval (không commit)
-```
-
----
-
-## 🎓 Kết Quả Thực Nghiệm
-
-### Performance Benchmarks
-
-| Dataset | Accuracy | Loss | Training Time |
-|---------|----------|------|---------------|
-| Amazon (10K samples) | 60-70% | ~0.5 | 30-45 min |
-| Amazon (Full 700K) | 70-75% | ~0.3 | 1-2 hours |
-| Synthetic Data | 30-40% | ~1.5 | 15-20 min |
-
-### Model Architecture
-- **Input**: Text (384-dim) + Image (2048-dim) + Behavior (32-dim)
-- **Encoder**: `MultiModalEncoder` → unified 384-dim + fusion weights (3 chiều)
-- **FedPer**: Shared base + personal head; **training**: dự đoán rating **5 lớp** (0–4)
-- **API demo**: có thể dùng `num_classes = số item` cho top-K; cần đồng bộ với checkpoint khi deploy
-
----
-
-## 🔧 Yêu Cầu Hệ Thống
-
-### Software
-- Python 3.9+
-- PyTorch 2.1.0+
-- CUDA 11.8+ (optional, for GPU)
-
-### Hardware
-- **Minimum**: 8GB RAM, 10GB storage
-- **Recommended**: 16GB RAM, 20GB storage, NVIDIA GPU
-
-### Dependencies
-Xem đầy đủ trong `requirements.txt`:
-- `torch`, `torchvision` - Deep learning
-- `transformers` - BERT models
-- `flwr` - Federated learning framework
-- `pymilvus` - Vector database
-- `streamlit` - Dashboard
-
----
-
-## 🚀 Workflow
-
-### 1️⃣ Data Preparation
-```powershell
-# Download Amazon reviews
-PowerShell -ExecutionPolicy Bypass -File download_amazon_data.ps1
-
-# Process into FL-ready format
-python src\data_generation\process_amazon_data.py
-```
-
-### 2️⃣ Training
-```powershell
-# Federated training (số round theo config.yaml, mặc định 100)
-python src\training\federated_training_pipeline.py
-```
-
-### 3️⃣ Evaluation
-```powershell
-# Evaluate model
-=======
->>>>>>> 55a4f685829fdd1cecc7ea8c6bf31d3b5a8a92fd
-python src\training\evaluate_federated_model.py
-python src\api\fastapi_app.py
-streamlit run src\dashboard\explainable_ui.py
-```
-
-## Cấu Trúc
-
-```text
-FederatedLearning/
-├── README.md
-├── PROJECT_GUIDE.md
-├── requirements.txt
-├── run_pipeline.py
-├── configs/
-│   ├── config.yaml
-│   └── config_multi_category.yaml
-├── src/
-│   ├── api/
-│   ├── dashboard/
-│   ├── data_generation/
-│   ├── data_processing/
-│   ├── federated/
-│   ├── models/
-│   ├── training/
-│   └── vector_db/
-├── data/                 # Không commit: raw/processed Amazon data
-└── experiments/          # Không commit: checkpoints, metrics, evaluation reports
-```
-
-## Output Quan Trọng
-
-- Data federated: `data/amazon_2023_processed/client_*/data.pkl`
-- Catalog demo: `data/amazon_2023_processed/items_global.csv`
-- Users demo: `data/amazon_2023_processed/users_global.csv`
-- Model: `experiments/<experiment_name>/models/global_model_final.pt`
-- Evaluation: `experiments/<experiment_name>/evaluation/evaluation_report.json`
-
-## Ghi Chú
-
-<<<<<<< HEAD
-### Lỗi: Execution Policy
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
-### Lỗi: Out of Memory
-```python
-# Sửa file src/data_generation/process_amazon_data.py
-SAMPLE_SIZE = 5000  # Giảm từ 10000
-```
-
-### Lỗi: Module not found
-```powershell
-# Kiểm tra môi trường ảo đã active
-.\fed_rec_env\Scripts\Activate.ps1
-
-# Cài lại dependencies
-pip install -r requirements.txt
-```
-Xem thêm trong `PROJECT_GUIDE.md` (mục Troubleshooting).
-
----
-
-## 📚 Nghiên Cứu & Tham Khảo
-
-### Algorithms Implemented
-- **FedAvg**: McMahan et al. (2017)
-- **FedProx**: Li et al. (2020)
-- **FedPer**: Arivazhagan et al. (2019)
-- **Differential Privacy**: Abadi et al. (2016)
-
-### Datasets
-- **Amazon Reviews 2023**: McAuley et al. (2023)
-- Categories: All_Beauty, Amazon_Fashion, Baby_Products, Video_Games
-
-### Multi-modal Fusion
-- **Text**: BERT (Devlin et al., 2019)
-- **Image**: ResNet-50 (He et al., 2016)
-- **Fusion**: Multi-head Attention (Vaswani et al., 2017)
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## 📝 License
-
-This project is licensed under the MIT License.
-
----
-
-## 👨‍💻 Author
-
-**Hoang Nguyen**
-
-- GitHub: [@hoangnguyenhtng](https://github.com/hoangnguyenhtng)
-- Repository: [FederatedLearning](https://github.com/hoangnguyenhtng/FederatedLearning)
-
----
-
-## 🙏 Acknowledgments
-
-- **Flower (Flwr)** - Federated learning framework
-- **Hugging Face** - Transformers library
-- **Amazon** - Reviews 2023 dataset
-- **PyTorch** - Deep learning framework
-
----
-
-## 📞 Hỗ trợ
-
-Xem [PROJECT_GUIDE.md](PROJECT_GUIDE.md) và Issues trên GitHub nếu có.
-
----
-
-**Phiên bản tài liệu**: 1.0 · Cập nhật: tháng 5/2026
-=======
-- Cấu hình chính nằm ở `configs/config.yaml`.
-- Nếu máy 16GB RAM, giữ `batch_size=16`, `fraction_fit=0.2` để giảm lỗi Ray/Windows.
-- Toàn bộ hướng dẫn training đủ cho đồ án nằm trong `PROJECT_GUIDE.md`.
->>>>>>> 55a4f685829fdd1cecc7ea8c6bf31d3b5a8a92fd
+The README describes the existing files and documentation. Runtime behavior, dependencies and deployment readiness need to be verified in the target environment before relying on this project.
